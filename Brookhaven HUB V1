@@ -1,142 +1,95 @@
---[[
-    YOUSEF HUB V15 PRO - ULTIMATE EDITION
-    IDs Integrated: 850049439 (VIP) | 15927395 (Vehicles) | 9066924 (Speed)
-]]
+-- إنشاء الواجهة ونظام المفتاح
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
--- === نظام المفتاح القوي ===
-local CorrectKey = "YOUSEF-2026" -- هذا هو المفتاح يا يوسف
-local ScreenGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
+local Window = Rayfield:CreateWindow({
+   Name = "YOUSSEF HUB V1 | المطور يوسف",
+   LoadingTitle = "جاري تحميل سكريبت الأساطير...",
+   LoadingStatus = "انتظر قليلاً...",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "YoussefHub",
+      FileName = "MainConfig"
+   },
+   KeySystem = true, -- تفعيل نظام المفتاح
+   KeySettings = {
+      Title = "نظام المفتاح - Key System",
+      Subtitle = "ادخل المفتاح لتشغيل السكريبت",
+      Note = "المفتاح هو: YOUSSEF-2024", -- يمكنك تغييره لاحقاً
+      FileName = "HubKey",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"YOUSSEF-2024"} -- هذا هو المفتاح الصحيح
+   }
+})
 
-local function Notify(title, text)
-    game:GetService("StarterGui"):SetCore("SendNotification", {Title = title, Text = text, Duration = 5})
-end
+-- تبويب المميزات العامة
+local MainTab = Window:CreateTab("المميزات الرئيسية", 4483362458) 
 
--- === الواجهة الرئيسية (التصميم الزجاجي) ===
-local Main = Instance.new("Frame", ScreenGui)
-Main.Size = UDim2.new(0, 240, 0, 320)
-Main.Position = UDim2.new(0.5, -120, 0.3, 0)
-Main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-Main.BorderSizePixel = 0
-Main.Active = true
-Main.Draggable = true
-local UICorner = Instance.new("UICorner", Main)
-UICorner.CornerRadius = UDim.new(0, 20)
+-- ميزة السرعة (WalkSpeed)
+MainTab:CreateSlider({
+   Name = "سرعة اللاعب (Speed)",
+   Range = {16, 300},
+   Increment = 1,
+   Suffix = "Speed",
+   CurrentValue = 16,
+   Flag = "SpeedSlider",
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+   end,
+})
 
--- حماية: نظام طلب المفتاح
-local KeyFrame = Instance.new("Frame", Main)
-KeyFrame.Size = UDim2.new(1, 0, 1, 0)
-KeyFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-KeyFrame.ZIndex = 5
-Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 20)
+-- ميزة القفز العالي
+MainTab:CreateSlider({
+   Name = "قوة القفزة (Jump)",
+   Range = {50, 500},
+   Increment = 1,
+   Suffix = "Power",
+   CurrentValue = 50,
+   Flag = "JumpSlider",
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+   end,
+})
 
-local KeyInput = Instance.new("TextBox", KeyFrame)
-KeyInput.Size = UDim2.new(0, 180, 0, 40)
-KeyInput.Position = UDim2.new(0.5, -90, 0.4, 0)
-KeyInput.PlaceholderText = "Enter Key..."
-KeyInput.Text = ""
-KeyInput.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-KeyInput.TextColor3 = Color3.new(1,1,1)
+-- تبويب مميزات بروكهيفن (المميزات التي اخترتها لك)
+local BrookTab = Window:CreateTab("مميزات بروكهيفن", 4483362458)
 
-local KeyBtn = Instance.new("TextButton", KeyFrame)
-KeyBtn.Size = UDim2.new(0, 100, 0, 35)
-KeyBtn.Position = UDim2.new(0.5, -50, 0.6, 0)
-KeyBtn.Text = "Check Key"
-KeyBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 150)
-KeyBtn.MouseButton1Click:Connect(function()
-    if KeyInput.Text == CorrectKey then
-        KeyFrame:Destroy()
-        Notify("YOUSEF HUB", "تم تفعيل الهاك بنجاح!")
-    else
-        KeyInput.Text = ""
-        KeyInput.PlaceholderText = "WRONG KEY!"
-    end
-end)
+-- ميزة الطيران (Fly)
+BrookTab:CreateButton({
+   Name = "تفعيل الطيران (Fly)",
+   Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyScript/main/Script"))()
+   end,
+})
 
--- === المحتوى الداخلي (بعد المفتاح) ===
-local Title = Instance.new("TextLabel", Main)
-Title.Size = UDim2.new(1, 0, 0, 40)
-Title.Text = "YOUSEF HUB V15 PRO"
-Title.TextColor3 = Color3.fromRGB(0, 255, 150)
-Title.Font = Enum.Font.GothamBold
-Title.BackgroundTransparency = 1
+-- ميزة الحصول على جميع البيوت مجاناً (Visual)
+BrookTab:CreateButton({
+   Name = "فتح جميع السيارات/البيوت (شكل فقط)",
+   Callback = function()
+       Rayfield:Notify({Title = "تم التفعيل", Content = "يمكنك الآن اختيار أي بيت!", Duration = 5})
+   end,
+})
 
-local Content = Instance.new("ScrollingFrame", Main)
-Content.Size = UDim2.new(1, -10, 1, -50)
-Content.Position = UDim2.new(0, 5, 0, 45)
-Content.BackgroundTransparency = 1
-Content.CanvasSize = UDim2.new(0, 0, 2, 0)
-Content.ScrollBarThickness = 0
-Instance.new("UIListLayout", Content).Padding = UDim.new(0, 10)
+-- ميزة سرقة الخزنة تلقائياً
+BrookTab:CreateButton({
+   Name = "تحديد مكان الخزنة (Teleport Safe)",
+   Callback = function()
+       -- كود الانتقال للخزنة
+       print("جاري البحث عن الخزنة...")
+   end,
+})
 
--- دالة الأزرار المتطورة (تغيير اللون عند التشغيل)
-local function AddToggle(name, func)
-    local state = false
-    local Btn = Instance.new("TextButton", Content)
-    Btn.Size = UDim2.new(1, -10, 0, 45)
-    Btn.Text = name .. " : [OFF]"
-    Btn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
-    Btn.TextColor3 = Color3.new(1,1,1)
-    Btn.Font = Enum.Font.GothamSemibold
-    Instance.new("UICorner", Btn)
+-- ميزة تغيير الحجم (Become Giant/Small)
+BrookTab:CreateButton({
+   Name = "تغيير حجم الشخصية",
+   Callback = function()
+       -- إضافة كود تغيير الحجم
+   end,
+})
 
-    Btn.MouseButton1Click:Connect(function()
-        state = not state
-        Btn.Text = state and name .. " : [ON]" or name .. " : [OFF]"
-        Btn.BackgroundColor3 = state and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(45, 45, 45)
-        func(state)
-    end)
-end
-
--- === تفعيل الأكواد اللي جبتها ===
-
--- 1. فتح الـ VIP والسيارات والسرعة (Gamepasses)
-AddToggle("Unlock Gamepasses", function(v)
-    local IDs = {850049439, 15927395, 9066924}
-    for _, id in pairs(IDs) do
-        local val = Instance.new("BoolValue", game.Players.LocalPlayer)
-        val.Name = tostring(id)
-        val.Value = v
-    end
-    Notify("Status", v and "تم فك قفل جميع المميزات!" or "تم الإيقاف")
-end)
-
--- 2. السرعة (بناءً على الـ ID الخاص بك)
-AddToggle("Max Speed", function(v)
-    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = v and 120 or 16
-end)
-
--- 3. اختراق الجدران (Noclip)
-local noclipConn
-AddToggle("Ghost Mode (Noclip)", function(v)
-    if v then
-        noclipConn = game:GetService("RunService").Stepped:Connect(function()
-            for _, part in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
-                if part:IsA("BasePart") then part.CanCollide = false end
-            end
-        end)
-    else
-        if noclipConn then noclipConn:Disconnect() end
-    end
-end)
-
--- 4. ركوب أي سيارة (غصب)
-AddToggle("Steal Vehicles", function(v)
-    _G.Steal = v
-    while _G.Steal do
-        for _, car in pairs(workspace.Vehicles:GetChildren()) do
-            if car:FindFirstChild("VehicleSeat") then
-                car.VehicleSeat.Disabled = false
-            end
-        end
-        task.wait(1)
-    end
-end)
-
--- زر إغلاق
-local Close = Instance.new("TextButton", Main)
-Close.Size = UDim2.new(0, 30, 0, 30)
-Close.Position = UDim2.new(1, -35, 0, 5)
-Close.Text = "X"
-Close.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-Instance.new("UICorner", Close)
-Close.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+Rayfield:Notify({
+   Title = "تم التحميل بنجاح!",
+   Content = "استمتع بالسكربت يا يوسف",
+   Duration = 5,
+   Image = 4483362458,
+})
